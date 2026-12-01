@@ -1,0 +1,28 @@
+{
+  "zones": ["z1", "z2"],
+  "actions": ["read", "write", "exec"],
+  "services": {"A": "z1", "B": "z1", "C": "z2"},
+  "handles": ["h1", "h2"],
+  "claims": [
+    {"id": 1, "type": "allow", "service": "A",
+     "actions": ["read", "write"], "handles": ["h1", "h2"]},
+    {"id": 2, "type": "delegate", "service": "A",
+     "actions": ["read"], "handles": ["h1", "h2"]},
+    {"id": 3, "type": "allow", "service": "B",
+     "actions": ["read", "exec"], "handles": ["h1"]},
+    {"id": 4, "type": "deny", "service": "B",
+     "actions": ["exec"], "handles": ["h1"]},
+    {"id": 5, "type": "delegate", "service": "B",
+     "actions": ["read", "exec"], "handles": ["h1"]},
+    {"id": 6, "type": "allow", "service": "C",
+     "actions": ["read", "write"], "handles": ["h1", "h2"]},
+    {"id": 7, "type": "deny", "service": "C",
+     "actions": ["write"], "handles": ["h1"]}
+  ],
+  "chains": {"main": ["A", "B", "C"]},
+  "queries": [
+    {"type": "resolve", "chain": "main"},
+    {"type": "verify", "chain": "main",
+     "expect": {"boundary": [{"action": "read", "handle": "h1"}]}}
+  ]
+}
